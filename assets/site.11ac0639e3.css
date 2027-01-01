@@ -1,0 +1,125 @@
+@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0-2AF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-cyrillic-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:Golos;src:url(fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0-2AF,U+2000-206F,U+2080-208F,U+20AC,U+2122,U+2260-2265}
+@font-face{font-family:Golos;src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:Vazir;src:url(fonts/vazirmatn-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+600-6FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Markazi;src:url(fonts/markazi-text-arabic-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+600-6FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+
+/* ---------- 1. توکن‌ها: رنگ خام ← نقش (اجزا فقط از نقش‌ها استفاده می‌کنند) */
+:root{
+--plum-950:#33002f;--plum-900:#490144;--plum-500:#8d7489;--plum-200:#dccfe0;--plum-100:#eee4f4;--rose-700:#ae1e55;--gold-400:#f0ac3c;--gold-300:#ffc566;--gold-200:#f6c25f;--leaf-700:#2f6b2c;--leaf-100:#e6f0d6;--blush-200:#f8d6d6;--ink-900:#2b1129;--ink-600:#6a5268;--paper:#fffdfb;--white:#fff;
+--bg:var(--paper);--surface:var(--white);--surface-tint:var(--plum-100);--surface-fresh:var(--leaf-100);--surface-brand:var(--plum-900);--surface-deep:var(--plum-950);
+--text:var(--ink-900);--text-muted:var(--ink-600);--heading:var(--plum-900);--accent:var(--rose-700);--on-brand:#fbeef9;--on-brand-muted:#dcc0d9;--on-brand-strong:var(--white);--highlight:var(--gold-400);
+--action:var(--plum-900);--action-hover:var(--rose-700);--on-action:var(--white);--cta:var(--gold-400);--cta-hover:var(--gold-300);--on-cta:var(--ink-900);
+--border:var(--plum-200);--border-field:var(--plum-500);--focus:var(--rose-700);--focus-on-brand:var(--gold-400);--ok:#2c6420;--bad:#a3122f;
+/* فاصله: مضرب ۸ */
+--s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2rem;--s5:2.5rem;--s6:3rem;--s8:4rem;--s10:5rem;--s12:6rem;--s16:8rem;--section:var(--s8);--gutter:var(--s2);--margin:var(--s2);--cols:4;
+/* نوشته: پلهٔ ۱٫۲ در موبایل، ۱٫۲۵ در کامپیوتر؛ دو وزن */
+--disp:Yeseva,Georgia,serif;--body:Golos,system-ui,sans-serif;--r:1.2;--t-1:.875rem;--t0:1rem;--t1:calc(var(--t0)*var(--r));--t2:calc(var(--t1)*var(--r));--t3:calc(var(--t2)*var(--r));--t4:calc(var(--t3)*var(--r));--t5:calc(var(--t4)*var(--r));--t6:calc(var(--t5)*var(--r));
+--d1:var(--t5);--d2:var(--t4);--d3:var(--t2);--d4:var(--t1);--w:400;--wb:600;--wd:400;--lh:1.5;--lhd:1.15;
+/* شکل برگ لوگو، عمق، حرکت */
+--leaf-l:4rem;--leaf-m:2.5rem;--leaf-s:1rem;
+--e1:0 1px 2px #4901440d,0 4px 16px #4901440f;--e2:0 2px 4px #4901440d,0 16px 32px -8px #49014424;--e3:0 4px 8px #33002f14,0 32px 64px -16px #33002f47;
+--z-raised:1;--z-sticky:10;--z-pop:20;--z-skip:30;--fast:160ms;--slow:480ms;--ease:cubic-bezier(.2,.7,.2,1)}
+[lang=ar],[lang=fa]{--disp:Markazi,Golos,serif;--body:Vazir,Golos,Tahoma,sans-serif;--wd:700;--lh:1.75;--lhd:1.1;--d1:var(--t6);--d2:var(--t5);--d3:var(--t3);--d4:var(--t2)}
+@media(min-width:640px){:root{--cols:8;--gutter:var(--s3);--margin:var(--s4);--section:var(--s10)}}
+@media(min-width:1024px){:root{--cols:12;--gutter:var(--s4);--margin:var(--s5);--section:var(--s12);--r:1.25;--leaf-l:8rem;--leaf-m:3.5rem}}
+@media(min-width:1440px){:root{--section:7rem}}
+
+/* ---------- 2. پایه */
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w) var(--t0)/var(--lh) var(--body)}
+img,svg{display:block;max-width:100%}img{height:auto}a{color:inherit;text-underline-offset:.2em}ul,ol,dl,dd,figure{margin:0;padding:0;list-style:none}p{margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--wd);line-height:var(--lhd);margin:0;text-wrap:balance;color:var(--heading)}
+h1{font-size:var(--d1)}h2{font-size:var(--d2)}h3{font-size:var(--d4);line-height:1.3}
+/* تراز چشمی: حرف‌های درشت لاتین کمی بیرون می‌زنند تا لبه‌شان با متن زیر یکی دیده شود */
+:is([lang=en],[lang=ru]) :is(h1,h2){margin-inline-start:-.035em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+:is(.hero,.steps,.inquiry,footer) :focus-visible{outline-color:var(--focus-on-brand)}.inquiry form :focus-visible{outline-color:var(--focus)}
+.skip{position:absolute;top:-6rem;inset-inline-start:var(--s2);z-index:var(--z-skip);background:var(--surface);padding:var(--s1) var(--s2);box-shadow:var(--e3)}.skip:focus{top:var(--s2)}
+
+/* ---------- 3. شبکهٔ ۴ / ۸ / ۱۲ ستونی */
+.wrap{width:min(77.5rem,100% - 2*var(--margin));margin-inline:auto}.grid>.half{grid-column:span 2}.sec{padding-block:var(--section)}.band{padding-block:var(--section)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--s4) var(--gutter)}.grid>*{grid-column:1/-1}
+.mid{align-items:center}.roomy{row-gap:var(--s6)}
+@media(min-width:640px){.grid>.m4{grid-column:span 4}}
+@media(min-width:1024px){.grid>.c3{grid-column:span 3}.grid>.c4{grid-column:span 4}.grid>.c5{grid-column:span 5}.grid>.c6{grid-column:span 6}.grid>.c7{grid-column:span 7}}
+
+/* ---------- 4. اجزا */
+.head{display:grid;gap:var(--s2);margin-bottom:var(--s5)}.head p{max-width:60ch;color:var(--text-muted)}
+.lead{font-size:var(--t1);line-height:1.6;max-width:56ch}.muted{color:var(--text-muted)}.small{font-size:var(--t-1)}.stack>*+*{margin-top:var(--s3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:var(--s1) var(--s3);background:var(--action);color:var(--on-action);text-decoration:none;font:var(--wb) var(--t0)/1.5 var(--body);border:2px solid var(--action);border-radius:0;border-start-start-radius:var(--leaf-s);border-end-end-radius:var(--leaf-s);cursor:pointer;transition:background var(--fast),color var(--fast),border-color var(--fast),box-shadow var(--fast),transform var(--fast)}
+.btn:hover{background:var(--action-hover);border-color:var(--action-hover);box-shadow:var(--e2);transform:translateY(-1px)}.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.gold{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}.btn.gold:hover{background:var(--cta-hover);border-color:var(--cta-hover)}
+.btn.line{background:none;color:var(--action);border-color:currentColor}.btn.line:hover{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.hero .btn.line{color:var(--on-brand-strong)}.hero .btn.line:hover{background:var(--surface);border-color:var(--surface);color:var(--action)}
+.btn.sm{min-height:2.75rem;padding-inline:var(--s2);font-size:var(--t-1)}.btn[aria-busy=true]{opacity:.7;cursor:progress}.acts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.leaf{overflow:hidden;position:relative;border-start-start-radius:var(--leaf-l);border-end-end-radius:var(--leaf-l)}
+.petal{box-shadow:var(--e2)}.petal>img{width:100%;aspect-ratio:8/7;object-fit:cover}
+/* کارت: یک جزء برای محصول، میوهٔ صفحهٔ اول و دسته */
+.card{display:flex;flex-direction:column;height:100%;background:var(--surface);text-decoration:none;overflow:hidden;border-start-start-radius:var(--leaf-m);border-end-end-radius:var(--leaf-m);box-shadow:var(--e1);transition:box-shadow var(--slow) var(--ease),transform var(--slow) var(--ease)}
+.card .ph{display:block;overflow:hidden;aspect-ratio:4/3}.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card .tx{display:grid;gap:var(--s1);align-content:start;flex:1;padding:var(--s3);padding-inline-end:var(--s5)}.card :is(h2,h3,strong){font:var(--wd) var(--d3)/1.25 var(--disp);color:var(--heading);transition:color var(--fast)}
+.card p{color:var(--text-muted)}.card .fm{font-weight:var(--wb)}.card .se{font-size:var(--t-1);color:var(--text-muted)}
+.card:hover{box-shadow:var(--e2);transform:translateY(-4px)}.card:hover img{transform:scale(1.04)}.card:hover :is(h2,h3,strong){color:var(--accent)}.card:active{transform:none}
+
+/* سربرگ */
+.top{position:sticky;top:0;z-index:var(--z-sticky);background:var(--bg);box-shadow:0 1px 0 var(--border)}.bar{display:flex;align-items:center;gap:var(--s1);height:4.5rem}.logo{flex:none;margin-inline-end:auto;padding-block:var(--s1)}.logo img{width:6rem}
+.nav{display:none;gap:var(--s3);font-size:var(--t-1);font-weight:var(--wb);white-space:nowrap}.nav a{text-decoration:none;padding-block:var(--s1);background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size var(--fast)}[dir=rtl] .nav a{background-position:100% 100%}.nav a:hover,.nav a[aria-current]{background-size:100% 2px}
+.pop{position:relative}.pop summary{list-style:none;cursor:pointer;min-height:2.75rem;min-width:2.75rem;display:flex;align-items:center;justify-content:center;font-weight:var(--wb);font-size:var(--t-1)}.pop summary::-webkit-details-marker{display:none}.pop summary:hover{color:var(--accent)}
+.pop>div{position:absolute;z-index:var(--z-pop);top:calc(100% + var(--s1));inset-inline-end:0;background:var(--surface);box-shadow:var(--e3);min-width:13rem;padding:var(--s1);border-start-start-radius:var(--leaf-s);border-end-end-radius:var(--leaf-s)}.pop>div a{display:block;padding:var(--s1) var(--s2);line-height:1.75;text-decoration:none}.pop>div a:hover,.pop>div a[aria-current]{background:var(--surface-tint)}
+
+/* صفحهٔ اول: قهرمان و آمار */
+.hero{background:var(--surface-brand);color:var(--on-brand);display:grid}.hero-t{display:grid;gap:var(--s3);padding:var(--s6) var(--margin)}.hero h1{color:var(--on-brand-strong)}.hero h1 em{font-style:normal;color:var(--highlight);display:block}.hero .acts{margin-top:var(--s1)}
+.hero-p{position:relative;overflow:hidden;border-start-start-radius:var(--leaf-l)}.hero-p img{width:100%;height:100%;object-fit:cover;aspect-ratio:8/7}
+:is(.hero-p,.petal) video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}:is(.hero-p,.petal) video.on{opacity:1}
+.fp{position:absolute;inset-block-end:var(--s2);inset-inline-end:var(--s2);width:3rem;height:3rem;border:0;border-radius:50%;background:#33002fb3;color:var(--on-brand-strong);display:grid;place-items:center;cursor:pointer;z-index:var(--z-raised);transition:background var(--fast)}.fp:hover{background:var(--surface-deep)}.fp[hidden]{display:none}.fp path{fill:currentColor}.hero-p .fp{inset-block-end:var(--s8)}.fp .pl{transform:translateX(1px)}.fp .pl,.fp.off .pa{display:none}.fp.off .pl{display:block}.petal .fp{inset-inline:var(--s2) auto}
+.facts{position:relative;z-index:var(--z-raised);margin-top:calc(-1*var(--s6))}.facts dl{background:var(--surface);box-shadow:var(--e2);padding:var(--s3);border-start-start-radius:var(--leaf-m);border-end-end-radius:var(--leaf-m);row-gap:var(--s3)}.facts dl>div{display:flex;flex-direction:column;grid-column:span 2}.facts dd{font:var(--wd) var(--t3)/1.2 var(--disp);color:var(--accent);order:-1}[dir=rtl] .facts dd{font-family:var(--body)}.facts dt{font-size:var(--t-1);color:var(--text-muted)}
+
+/* دسته‌ها */
+.tile{display:flex;flex-direction:column;text-decoration:none;box-shadow:var(--e1);min-height:18rem;transition:box-shadow var(--slow) var(--ease),transform var(--slow) var(--ease)}.tile:hover{box-shadow:var(--e2);transform:translateY(-4px)}.tile:active{transform:none}.tile .ph{flex:1;overflow:hidden;min-height:13rem;position:relative}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.tile:hover img{transform:scale(1.04)}
+.tt{display:grid;gap:var(--s1);padding:var(--s3);padding-inline-end:var(--s8)}.tile strong{font:var(--wd) var(--d3)/1.2 var(--disp)}.t-fresh-produce strong{font-size:var(--d2)}.tt>span{font-size:var(--t-1)}
+.t-fresh-produce{background:var(--leaf-700);color:var(--white)}.t-dried-fruits{background:var(--gold-200)}.t-saffron{background:var(--rose-700);color:var(--white)}.t-freeze-dried{background:var(--blush-200)}
+.fresh{background:var(--surface-fresh)}.fresh .btn{margin-top:var(--s5)}
+
+/* جدول کالاها */
+.list{width:100%;border-collapse:collapse}.list :is(th,td){text-align:start;padding-block:var(--s2);padding-inline-end:var(--s2);border-bottom:1px solid var(--border);vertical-align:baseline}.list thead th{font-size:var(--t-1);font-weight:var(--w);color:var(--text-muted)}.list .g th{font:var(--wd) var(--d3)/1.2 var(--disp);color:var(--accent);padding-top:var(--s5);border-color:var(--accent)}.list tbody th{font-weight:var(--wb)}.list a{display:inline-block;padding-block:.25rem;text-decoration-color:var(--border);text-decoration-thickness:1px;transition:color var(--fast)}.list tbody tr:not(.g){transition:background var(--fast)}.list tbody tr:not(.g):hover{background:var(--surface-tint)}.list tr:hover a{color:var(--accent);text-decoration-color:currentColor}.note{margin-top:var(--s4);color:var(--text-muted);max-width:72ch}
+
+/* زعفران */
+.saf{background:var(--surface-tint)}.scale figcaption{font-weight:var(--wb);margin-bottom:var(--s2)}.track{position:relative;height:1.5rem;background:linear-gradient(90deg,#f7d774,#f0962f 40%,#d23a22 70%,#8d0f1f)}.track i{position:absolute;inset-block:-8px;border-inline-start:3px solid var(--text)}.track b{position:absolute;inset-block:-8px;border:3px solid var(--heading)}.marks{display:flex;justify-content:space-between;font-size:var(--t-1);color:var(--text-muted);padding-top:var(--s2)}.scale p{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s1);font-size:var(--t-1)}.scale p span::before{content:"";display:inline-block;height:1rem;margin-inline-end:var(--s1);vertical-align:-3px}.k1::before{border-inline-start:3px solid var(--text)}.k2::before{width:1.5rem;border:3px solid var(--heading)}.k2{font-weight:var(--wb)}
+
+/* مراحل، درباره، بازارها، گواهی‌ها */
+.steps{background:var(--surface-brand);color:var(--on-brand)}.steps :is(h2,h3){color:var(--on-brand-strong)}.steps ol{counter-reset:s;margin-top:var(--s5)}.steps li{counter-increment:s;border-top:2px solid var(--highlight);padding-top:var(--s2)}.steps h3::before{content:counter(s) ". ";color:var(--highlight)}[dir=rtl] .steps h3::before{content:counter(s,persian) ". "}[lang=ar] .steps h3::before{content:counter(s,arabic-indic) ". "}.steps p{margin-top:var(--s1)}
+.why h3,.markets h3,.certs h3{margin-bottom:var(--s1)}.why p,.markets li p,.certs p{color:var(--text-muted)}
+.markets{background:var(--surface-tint)}.markets ol{counter-reset:m;margin-top:var(--s5)}.markets li{counter-increment:m}.markets h3{display:flex;align-items:center;gap:var(--s1)}.markets h3::before{content:counter(m);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--action);color:var(--on-action);font:var(--wb) var(--t-1)/1 Golos,sans-serif;transition:background var(--fast)}.markets li:hover h3::before{background:var(--accent)}
+.map{background:var(--surface);box-shadow:var(--e1)}.map svg{width:100%;height:auto}.land{fill:#d3bfdd}.way{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-width var(--fast),opacity var(--fast)}.pin{fill:var(--action);transition:fill var(--fast)}.map text{fill:var(--on-action);font:600 17px Golos,sans-serif;text-anchor:middle}.home{fill:var(--highlight);stroke:var(--heading);stroke-width:2.5}.map.pick .way{opacity:.25}.map.pick .way.on{opacity:1;stroke-width:5}.pin.on{fill:var(--accent)}
+.certs{row-gap:0}.certs li{padding-block:var(--s3);border-top:1px solid var(--border)}.certs span{display:block;margin-top:var(--s1);font-size:var(--t-1);font-weight:var(--wb);color:var(--text-muted)}.certs .ok{color:var(--ok)}
+
+/* فرم: کارت سفید بالای زمینهٔ تیره */
+.inquiry{background:var(--surface-brand);color:var(--on-brand)}.inquiry h2{color:var(--on-brand-strong)}.reach{display:grid;padding-top:var(--s2)}.reach dt{font-size:var(--t-1);color:var(--on-brand-muted)}.reach dd{margin-bottom:var(--s2)}.reach a{display:inline-block;padding-block:.25rem}
+.inquiry form{display:grid;gap:var(--s3) var(--s2);background:var(--surface);color:var(--text);padding:var(--s3);border-start-start-radius:var(--leaf-m);border-end-end-radius:var(--leaf-m);box-shadow:var(--e3)}.inquiry label{display:grid;gap:var(--s1);font-size:var(--t-1);font-weight:var(--wb)}
+input,select,textarea{font:var(--w) var(--t0)/1.5 var(--body);width:100%;min-height:3rem;padding:var(--s1) var(--s2);border:1px solid var(--border-field);border-radius:0;background:var(--surface);color:var(--text);transition:border-color var(--fast),box-shadow var(--fast)}:is(input,select,textarea):hover{border-color:var(--action)}:is(input,select,textarea):focus{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}:is(input,textarea):user-invalid{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}[dir=rtl] input[dir=ltr]{text-align:right}
+.send{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}.send p{font-size:var(--t-1);color:var(--text-muted);flex:1 1 14rem}.hp{position:absolute;width:1px;min-height:0;height:1px;padding:0;border:0;clip-path:inset(50%)}.said{padding:var(--s2);background:var(--surface-fresh);color:var(--ok);font-weight:var(--wb)}.said.bad{background:#fdecef;color:var(--bad)}
+
+/* پابرگ */
+footer{background:var(--surface-deep);color:var(--on-brand);padding-block:var(--s8) var(--s4)}.foot{row-gap:var(--s4)}.foot nav{display:grid;align-content:start;grid-column:span 2;font-size:var(--t-1)}.foot p{margin-top:var(--s2);max-width:32ch}.foot a,.legal a{text-decoration:none;padding-block:var(--s1);line-height:1.5}:is(.foot,.legal) a:hover{color:var(--on-brand-strong);text-decoration:underline}.fh{font-weight:var(--wb);color:var(--on-brand-strong)}.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s1) var(--s3);margin-top:var(--s5);padding-top:var(--s2);border-top:1px solid #ffffff26;font-size:var(--t-1)}.legal nav{display:flex;flex-wrap:wrap;gap:0 var(--s3)}
+
+/* صفحه‌های دسته و محصول */
+.page{background:var(--surface-tint);padding-block:var(--s5) var(--s8)}.crumb{font-size:var(--t-1)}.crumb a{color:var(--accent);display:inline-block;padding-block:var(--s1)}.crumb a+a::before{content:"/";margin-inline:var(--s1);color:var(--text-muted);display:inline-block}
+.spec dt{color:var(--text-muted);font-size:var(--t-1)}.spec dd{font-weight:var(--wb)}.spec.rows{margin-top:var(--s3)}.spec.rows div{display:grid;grid-template-columns:2fr 3fr;gap:var(--s2);padding-block:var(--s2);border-top:1px solid var(--border)}.spec.rows dt{font-size:var(--t0)}
+.pg>*+*{margin-top:var(--s6)}.docs{margin-block:var(--s3)}.docs li{padding-block:var(--s2);border-top:1px solid var(--border)}.docs strong{display:block}.h-b{margin:var(--s6) 0 var(--s2)}h2.h-b,.sub{font-size:var(--d3)}.more{padding-top:0}.more p{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s2)}.more a{font-weight:var(--wb);padding-block:var(--s1)}.more a:hover{color:var(--accent)}
+
+/* ---------- 5. اندازه‌های صفحه */
+@media(max-width:639px){.half .tx{padding:var(--s2)}.half strong{font-size:var(--d4)}.map svg{width:150%;max-width:none;margin-inline-start:-22%}.list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.list tr{display:block;padding-block:var(--s2);border-bottom:1px solid var(--border)}.list tr:not(.g){display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2)}.list :is(th,td),.list .g th{display:block;border:0;padding:0}.list td:nth-child(2){text-align:end;color:var(--text-muted);font-size:var(--t-1)}.list td[data-l]{display:none}.list .g{border-color:var(--accent);padding-top:var(--s4)}.hero .btn{flex:1 1 auto}}
+@media(max-width:359px){.top .btn.sm{padding-inline:var(--s1)}.logo img{width:5rem}}
+@media(min-width:640px){.inquiry form{grid-template-columns:1fr 1fr;padding:var(--s4)}.full{grid-column:1/-1}.tile{min-height:22rem}.foot nav{grid-column:span 2}.logo img{width:6.75rem}.bar{gap:var(--s2)}}
+@media(min-width:1024px){.hero{grid-template-columns:5fr 7fr;min-height:min(46rem,100vh - 4.5rem)}.hero-t{align-self:center;padding-block:var(--s6) var(--s12);padding-inline:max(var(--margin),(100vw - 77.5rem)/2) var(--s5)}.hero-p img{position:absolute;inset:0;aspect-ratio:auto}.facts dl{padding:var(--s4) var(--s5)}.facts dl>div{grid-column:span 3}.nav{display:flex;gap:var(--s2)}.burger{display:none}.tiles{grid-template-rows:21rem 23rem}.t-fresh-produce{grid-row:1/3}.tile{min-height:0}.tile .ph{min-height:0}.foot>div{grid-column:span 4}.foot nav{grid-column:span 2}.inquiry form{padding:var(--s5)}}
+@media(min-width:1024px) and (max-width:1199px){[lang=ru] .nav{display:none}[lang=ru] .burger{display:block}}
+@media(min-width:1200px){.nav{gap:var(--s3)}}
+
+/* ---------- 6. حرکت */
+@media(prefers-reduced-motion:no-preference){.pop[open]>div{animation:drop var(--fast) ease-out}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}.said:not([hidden]){animation:drop .24s ease-out}.hero-p img{animation:in 1.4s var(--ease) both}@keyframes in{from{transform:scale(1.06)}}
+@supports(animation-timeline:scroll()){.top{animation:lift linear both;animation-timeline:scroll();animation-range:0 96px}@keyframes lift{to{box-shadow:0 1px 0 transparent,0 8px 24px -8px #49014433}}.way{animation:way 2s ease both;animation-timeline:view();animation-range:entry 20% cover 45%}@keyframes way{from{stroke-dashoffset:1}}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.card:hover,.tile:hover,.btn:hover{transform:none}}
+@media(min-width:1024px){.hero-t>p{font-size:var(--t1);line-height:1.6}}
+@media(min-width:1280px){.hero h1{font-size:var(--t6)}:is([lang=ar],[lang=fa]) .hero h1{font-size:calc(var(--t6)*var(--r))}}
